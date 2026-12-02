@@ -1,14 +1,13 @@
-﻿Console.WriteLine("Day one");
+﻿
 
-StreamReader inputStream = new("input.txt");
-var line = inputStream.ReadLine();
+Console.WriteLine("Day one");
 
-Console.WriteLine(line);
+string[] numberCodes = File.ReadAllLines("input.txt");
+var Gizmos = numberCodes.GroupBy(x => x)
+    .Select(nc => new { Namn= nc.Key, Antal = nc.Count()})
+    .OrderDescending();
 
-while(line != null)
+foreach(var gizmo in Gizmos)
 {
-    line = inputStream.ReadLine();
-    Console.WriteLine(line);
+    Console.WriteLine(gizmo);
 }
-
-inputStream.Close();
