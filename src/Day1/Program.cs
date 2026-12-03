@@ -1,13 +1,18 @@
 ﻿
 
+using System.IO.Pipelines;
+
 Console.WriteLine("Day one");
 
 string[] numberCodes = File.ReadAllLines("input.txt");
-var Gizmos = numberCodes.GroupBy(x => x)
-    .Select(nc => new { Namn= nc.Key, Antal = nc.Count()})
-    .OrderDescending();
+var Gizmos = numberCodes.GroupBy(number => number)
+    .Select(nc => new { Nr= nc.Key, Antal = nc.Count()})
+    .OrderByDescending(number => number.Antal);
 
-foreach(var gizmo in Gizmos)
+var topGizmos = Gizmos.Take(3);
+int total = 1; 
+foreach(var gizmo in topGizmos)
 {
-    Console.WriteLine(gizmo);
+    total *= int.Parse(gizmo.Nr);
 }
+Console.WriteLine(total);
